@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP Baitul Hikmah - Kopo, Serang, Banten</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Ikon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Konfigurasi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden">
+
+    <!-- Navigasi Utama (Navbar) -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Sekolah -->
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-primary-900 leading-tight tracking-tight">SMP Baitul Hikmah</span>
+                        <span class="block text-xs font-medium text-slate-500">Kopo, Serang - Banten</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-semibold text-primary-700 hover:text-primary-900 transition-colors">Beranda</a>
+                    <a href="#profil" class="text-sm font-medium text-slate-600 hover:text-primary-700 transition-colors">Profil</a>
+                    <a href="#program" class="text-sm font-medium text-slate-600 hover:text-primary-700 transition-colors">Program</a>
+                    <a href="#fasilitas" class="text-sm font-medium text-slate-600 hover:text-primary-700 transition-colors">Fasilitas</a>
+                    <a href="#kontak" class="text-sm font-medium text-slate-600 hover:text-primary-700 transition-colors">Kontak</a>
+                    <a href="#ppdb" class="px-5 py-2.5 rounded-full bg-primary-700 text-white text-sm font-semibold hover:bg-primary-800 shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        Daftar PPDB
+                    </a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-primary-700 hover:bg-primary-50 focus:outline-none transition-colors" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full left-0">
+            <div class="px-4 pt-3 pb-6 space-y-2">
+                <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-primary-700 bg-primary-50">Beranda</a>
+                <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Profil Sekolah</a>
+                <a href="#program" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Program Unggulan</a>
+                <a href="#fasilitas" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Fasilitas</a>
+                <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Kontak & Lokasi</a>
+                <div class="pt-2">
+                    <a href="#ppdb" class="mobile-link block w-full text-center px-4 py-3 rounded-xl bg-primary-700 text-white font-semibold hover:bg-primary-800 shadow-md">
+                        Daftar PPDB Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bagian Hero (Beranda) -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-gradient-to-br from-primary-900 via-primary-800 to-blue-900 text-white overflow-hidden">
+        <!-- Dekorasi Latar Belakang -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-accent-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Teks Utama -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent-400 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-star mr-2"></i> Mencetak Generasi Berilmu & Berakhlak Mulia
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Selamat Datang di <br class="hidden sm:block">
+                        <span class="text-accent-400">SMP Baitul Hikmah</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-blue-100 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Lembaga pendidikan menengah pertama unggulan di Kecamatan Kopo, Kab. Serang, Banten yang memadukan kurikulum nasional dengan nilai-nilai keislaman serta pengembangan karakter.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#ppdb" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-accent-500 text-primary-900 font-bold hover:bg-accent-400 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 text-center">
+                            <i class="fa-solid fa-user-plus mr-2"></i> Pendaftaran Siswa Baru
+                        </a>
+                        <a href="#profil" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/10 text-white border border-white/30 font-semibold hover:bg-white/20 backdrop-blur-sm transition-all text-center">
+                            Jelajahi Profil <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Gambar / Ilustrasi Hero -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 bg-primary-800">
+                        <img src="https://placehold.co/600x450/1e40af/fbbf24?text=Gedung+SMP+Baitul+Hikmah" 
+                             onerror="this.src='https://placehold.co/600x450/1e40af/ffffff?text=SMP+Baitul+Hikmah'"
+                             alt="Lingkungan SMP Baitul Hikmah" 
+                             class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6">
+                            <p class="text-white font-semibold text-sm flex items-center">
+                                <i class="fa-solid fa-location-dot text-accent-400 mr-2"></i>
+                                Kp. Ranca Gede, Ds. Carenang Udik, Kec. Kopo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistik Singkat -->
+    <section class="relative -mt-10 z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 bg-white rounded-3xl shadow-xl p-6 sm:p-8 border border-slate-100">
+            <div class="text-center p-2">
+                <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 mb-1">50+</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-500">Siswa Aktif</div>
+            </div>
+            <div class="text-center p-2 border-l border-slate-100">
+                <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 mb-1">10+</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-500">Tenaga Pendidik</div>
+            </div>
+            <div class="text-center p-2 lg:border-l border-slate-100">
+                <div class="text-3xl sm:text-4xl font-extrabold text-primary-700 mb-1">3+</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-500">Ekstrakurikuler</div>
+            </div>
+            <div class="text-center p-2 border-l border-slate-100">
+                <div class="text-3xl sm:text-4xl font-extrabold text-accent-600 mb-1">C</div>
+                <div class="text-xs sm:text-sm font-medium text-slate-500">Status Akreditasi</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Profil & Visi Misi -->
+    <section id="profil" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">Tentang Kami</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Profil SMP Baitul Hikmah</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Berdiri di lingkungan yang asri dan kondusif di Kp. Ranca Gede, Desa Carenang Udik, SMP Baitul Hikmah berkomitmen menyelenggarakan pendidikan berkualitas yang terjangkau bagi masyarakat Kecamatan Kopo dan sekitarnya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Kartu Visi -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-md border border-slate-100 hover:shadow-xl transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Visi Sekolah</h3>
+                        <p class="text-lg text-slate-600 leading-relaxed italic border-l-4 border-accent-500 pl-5 py-1 bg-slate-50 rounded-r-xl">
+                            "Terwujudnya peserta didik yang unggul dalam prestasi, terampil dalam ilmu pengetahuan dan teknologi, serta kokoh dalam iman dan takwa (IMTAK) berdasarkan nilai-nilai Islam."
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-800 font-bold text-lg">
+                            KS
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">Kepala Sekolah</h4>
+                            <p class="text-sm text-slate-500">SMP Baitul Hikmah Kopo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Misi -->
+                <div class="bg-primary-900 text-white rounded-3xl p-8 sm:p-10 shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 text-accent-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">Misi Sekolah</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-accent-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="text-blue-50">Melaksanakan pembelajaran yang aktif, inovatif, kreatif, efektif, dan menyenangkan.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-accent-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="text-blue-50">Menumbuhkan penghayatan dan pengamalan ajaran agama Islam dalam kehidupan sehari-hari.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-accent-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="text-blue-50">Mengembangkan bakat dan minat siswa melalui kegiatan ekstrakurikuler yang terarah.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-accent-400 mt-1 mr-3 flex-shrink-0"></i>
+                            <span class="text-blue-50">Membangun lingkungan sekolah yang bersih, sehat, aman, dan kekeluargaan.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Program Unggulan -->
+    <section id="program" class="py-20 bg-slate-100/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">Keunggulan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Program Unggulan Kami</h2>
+                <p class="text-slate-600">Berbagai program pembiasaan dan pengembangan diri untuk membekali masa depan siswa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Program 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-book-quran"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Tahfidz & Tilawah Al-Qur'an</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Pembiasaan membaca Al-Qur'an setiap pagi serta program hafalan Juz 30 dan surat-surat pilihan yang dibimbing oleh ustadz dan ustadzah berpengalaman.
+                    </p>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Literasi Digital & Komputer</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Pengenalan teknologi informasi, pengoperasian perangkat lunak perkantoran, serta pemanfaatan internet secara sehat dan produktif bagi siswa.
+                    </p>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-campground"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pramuka & Kepemimpinan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Melatih kemandirian, kedisiplinan, kerja sama tim, dan jiwa kepemimpinan melalui kegiatan Kepramukaan, OSIS, dan latihan dasar kepemimpinan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Fasilitas -->
+    <section id="fasilitas" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">Sarana & Prasarana</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">Fasilitas Sekolah</h2>
+                <p class="text-slate-600">Mendukung kenyamanan kegiatan belajar mengajar di SMP Baitul Hikmah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fasilitas 1 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <div class="aspect-video overflow-hidden bg-slate-200">
+                        <img src="https://placehold.co/400x250/1d4ed8/ffffff?text=Ruang+Kelas+Nyaman" alt="Ruang Kelas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900">Ruang Kelas Nyaman</h4>
+                        <p class="text-xs text-slate-500 mt-1">Sirkulasi udara baik & pencahayaan optimal.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 2 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <div class="aspect-video overflow-hidden bg-slate-200">
+                        <img src="https://placehold.co/400x250/1e40af/fbbf24?text=Mushola+Sekolah" alt="Mushola Sekolah" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900">Mushola / Masjid</h4>
+                        <p class="text-xs text-slate-500 mt-1">Pusat ibadah & shalat dhuha berjamaah.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 3 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <div class="aspect-video overflow-hidden bg-slate-200">
+                        <img src="https://placehold.co/400x250/1d4ed8/ffffff?text=Perpustakaan" alt="Perpustakaan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900">Perpustakaan</h4>
+                        <p class="text-xs text-slate-500 mt-1">Koleksi buku pelajaran & literasi umum.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 4 -->
+                <div class="group rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <div class="aspect-video overflow-hidden bg-slate-200">
+                        <img src="https://placehold.co/400x250/1e40af/fbbf24?text=Lapangan+Olahraga" alt="Lapangan Olahraga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900">Lapangan Olahraga</h4>
+                        <p class="text-xs text-slate-500 mt-1">Area upacara, futsal, voli, dan pramuka.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian PPDB (Ajakan Pendaftaran) -->
+    <section id="ppdb" class="py-16 bg-gradient-to-r from-primary-800 to-blue-700 text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-4xl font-extrabold mb-4">Penerimaan Peserta Didik Baru (PPDB)</h2>
+            <p class="text-blue-100 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                Mari bergabung bersama keluarga besar SMP Baitul Hikmah. Kuota terbatas! Segera hubungi panitia atau kunjungi langsung sekolah kami.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#kontak" class="px-8 py-3.5 rounded-full bg-accent-500 text-primary-900 font-bold hover:bg-accent-400 shadow-lg transition-all">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan / Daftar Online
+                </a>
+                <button onclick="copyAddress()" class="px-8 py-3.5 rounded-full bg-white/10 border border-white/30 text-white font-semibold hover:bg-white/20 transition-all">
+                    <i class="fa-regular fa-copy mr-2"></i> Salin Alamat Sekolah
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian Kontak & Alamat Lengkap -->
+    <section id="kontak" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Informasi Alamat -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-primary-600 font-bold text-sm uppercase tracking-wider">Hubungi Kami</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Lokasi & Kontak</h2>
+                        <p class="text-slate-600 mt-3">Jangan ragu untuk berkunjung atau menghubungi kami untuk informasi lebih lanjut mengenai SMP Baitul Hikmah.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center text-lg mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Alamat Lengkap</h4>
+                                <p id="school-address" class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                    Kp. Ranca Gede RT.011/RW.004 Ds. Carenang Udik, Kecamatan Kopo, Kab. Serang - Banten
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center text-lg mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Jam Operasional</h4>
+                                <p class="text-slate-600 text-sm mt-1">Senin - Sabtu: 07.00 - 13.30 WIB</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center text-lg mr-4 flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Email & Telepon</h4>
+                                <p class="text-slate-600 text-sm mt-1">hikmahbaitul39@gmail.com</p>
+                                <p class="text-slate-600 text-sm">083872129083 (WhatsApp)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Kontak / Pertanyaan PPDB -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-md border border-slate-100">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-6">Kirim Pesan atau Pertanyaan PPDB</h3>
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="nama" required placeholder="Contoh: Ahmad Fauzi" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label for="telepon" class="block text-sm font-semibold text-slate-700 mb-1.5">No. WhatsApp / HP</label>
+                                    <input type="tel" id="telepon" required placeholder="Contoh: 0812xxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="subjek" class="block text-sm font-semibold text-slate-700 mb-1.5">Keperluan</label>
+                                <select id="subjek" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm bg-white">
+                                    <option value="Info PPDB">Informasi Pendaftaran (PPDB)</option>
+                                    <option value="Mutasi">Pindahan / Mutasi Siswa</option>
+                                    <option value="Umum">Pertanyaan Umum</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="pesan" class="block text-sm font-semibold text-slate-700 mb-1.5">Pesan</label>
+                                <textarea id="pesan" rows="4" required placeholder="Tuliskan pertanyaan atau pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-primary-700 text-white font-bold hover:bg-primary-800 shadow-md hover:shadow-lg transition-all">
+                                <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan Sekarang
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-slate-800 pb-8 mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-bold text-white leading-tight">SMP Baitul Hikmah</span>
+                        <span class="block text-xs text-slate-400">Kp. Ranca Gede, Ds. Carenang Udik, Kec. Kopo, Kab. Serang</span>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-primary-600 hover:text-white transition-colors" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-primary-600 hover:text-white transition-colors" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-primary-600 hover:text-white transition-colors" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-sm text-slate-500">
+                &copy; <span id="current-year"></span> SMP Baitul Hikmah Kopo, Serang - Banten. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Kotak Pesan / Notifikasi Kustom (Pengganti alert) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform transition-all">
+            <div id="modal-icon" class="w-14 h-14 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 id="modal-title" class="text-xl font-bold text-slate-900 mb-2">Berhasil!</h4>
+            <p id="modal-message" class="text-sm text-slate-600 mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-primary-700 text-white font-semibold hover:bg-primary-800 transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Interaktif -->
+    <script>
+        // Mengatur tahun otomatis di footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Logika Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Menutup menu mobile saat link diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Fungsi Menampilkan Modal Kustom
+        function showModal(title, message) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fungsi Salin Alamat ke Clipboard (Kompatibel dengan iFrame)
+        function copyAddress() {
+            const addressText = document.getElementById('school-address').innerText.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showModal('Alamat Disalin!', 'Alamat SMP Baitul Hikmah telah disalin ke clipboard Anda.');
+            } catch (err) {
+                showModal('Gagal Menyalin', 'Silakan salin alamat secara manual dari bagian Kontak.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Menangani Submit Formulir Kontak
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('nama').value;
+            showModal(
+                'Pesan Terkirim!',
+                `Terima kasih, ${nama}. Pesan Anda telah kami terima. Panitia / Admin SMP Baitul Hikmah akan segera menghubungi Anda.`
+            );
+            this.reset();
+        });
+    </script>
+</body>
+</html>
